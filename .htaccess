@@ -1,0 +1,27 @@
+# Disable directory listing
+Options -Indexes
+
+# Block access to sensitive files and directories
+<FilesMatch "^(requirements\.txt|\.git.*|\.env.*|\.htaccess|\.htpasswd)$">
+    Require all denied
+</FilesMatch>
+
+# Block access to VCS and config dotfiles
+RedirectMatch 404 /\.git
+RedirectMatch 404 /\.env
+
+# Serve static assets with short cache so the 30s self-refresh
+# can still pick up regenerated images
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/png "access plus 15 seconds"
+    ExpiresByType image/jpeg "access plus 15 seconds"
+    ExpiresByType image/gif "access plus 15 seconds"
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
