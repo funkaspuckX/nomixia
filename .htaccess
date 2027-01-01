@@ -1,14 +1,29 @@
-# DreamHost Passenger (Python/WSGI) configuration
-# Requires Passenger enabled for this domain in the DreamHost panel.
-PassengerEnabled on
-PassengerAppRoot "/home/nomisxid/nomixia.nomisxid.xyz"
-PassengerBaseURI "/"
-PassengerPython "/home/nomisxid/nomixia.nomisxid.xyz/venv/bin/python"
+# Route the domain root through the CGI front controller
+DirectoryIndex index.py
 
-# Fallback: deny direct access to app internals
-<FilesMatch "^(requirements\.txt|passenger_wsgi\.py|generators\.py|app\.py)$">
+# Pretty URLs routed to the CGI front controller (index.py)
+RewriteEngine On
+
+# Only rewrite when no real file matches (icons, etc. are served directly)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^flower/?$ index.py?page=flower [L,QSA]
+RewriteRule ^maze/?$ index.py?page=maze [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^(math-art|flower|maze)\.png$ index.py?img=$1 [L,QSA]
+
+# Block access to app internals and sensitive files
+<FilesMatch "^(requirements\.txt|app\.py|generators\.py|\.git.*|\.env.*|\.htaccess|\.htpasswd)$">
     Require all denied
 </FilesMatch>
+
+RedirectMatch 404 /\.git
+RedirectMatch 404 /\.env
+
+# Short cache so the 30s self-refresh picks up regenerated images
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/png "access plus 15 seconds"
+</IfModule>
 
 <IfModule mod_headers.c>
     Header set X-Content-Type-Options "nosniff"
