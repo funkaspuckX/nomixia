@@ -75,7 +75,7 @@ def generate_math_art(filename="static/images/math_art.png"):
     return filename
 
 print("Content-type: text/html\n\n")
-print('<meta http-equiv="refresh" content="30;url=https://nomixia.nomisxid.xyz/index.py" />')
+print('<meta http-equiv="refresh" content="30;url=https://nomixia.nomisxid.xyz/image.py" />')
 #print('Cache-Control: no-cache, no-store, must-revalidate')
 #print('Pragma: no-cache')
 #print('Expires: 0')
