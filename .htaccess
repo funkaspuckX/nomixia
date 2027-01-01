@@ -1,0 +1,17 @@
+# DreamHost Passenger (Python/WSGI) configuration
+# Requires Passenger enabled for this domain in the DreamHost panel.
+PassengerEnabled on
+PassengerAppRoot "/home/nomisxid/nomixia.nomisxid.xyz"
+PassengerBaseURI "/"
+PassengerPython "/home/nomisxid/nomixia.nomisxid.xyz/venv/bin/python"
+
+# Fallback: deny direct access to app internals
+<FilesMatch "^(requirements\.txt|passenger_wsgi\.py|generators\.py|app\.py)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
