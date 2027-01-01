@@ -80,6 +80,10 @@ print('<meta http-equiv="refresh" content="30;url=https://nomixia.nomisxid.xyz/i
 #print('Pragma: no-cache')
 #print('Expires: 0')
 
-filename = generate_math_art()
-#print("alive:", time.time())
-print(f'<p><img src="{filename}?v={time.time()}"></p>')
+CACHE_SECONDS = 300
+filename = "static/images/math_art.png"
+img_path = Path(filename)
+fresh = img_path.exists() and time.time() - img_path.stat().st_mtime < CACHE_SECONDS
+if not fresh:
+    filename = generate_math_art()
+print(f'<p><img src="{filename}?v={int(time.time())}"></p>')

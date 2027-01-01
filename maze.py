@@ -71,9 +71,11 @@ img {
 #print('Cache-Control: no-cache, no-store, must-revalidate')
 #print('Pragma: no-cache')
 #print('Expires: 0')
-maze = generate_maze()
-save_maze_graphic(maze)
-
+CACHE_SECONDS = 300
 filename = "static/images/maze.png"
-#print("alive:", time.time())
-print(f'<p><img src="{filename}?v={time.time()}"></p>')
+img_path = Path(filename)
+fresh = img_path.exists() and time.time() - img_path.stat().st_mtime < CACHE_SECONDS
+if not fresh:
+    maze = generate_maze()
+    save_maze_graphic(maze)
+print(f'<p><img src="{filename}?v={int(time.time())}"></p>')
